@@ -107,6 +107,19 @@
         .join("") || "<li>—</li>";
 
       reveal($("#results"));
+
+      /* ---- charts (after reveal, so canvases have a real size) ---- */
+      if (window.MapCaCharts && window.MapCaCharts.ready) {
+        window.MapCaCharts.gauge($("#chartGauge"), score.overall);
+        const cats = score.categories || [];
+        window.MapCaCharts.bars(
+          $("#chartCategories"),
+          cats.map(function (c) { return c.label; }),
+          cats.map(function (c) { return c.max ? Math.round((c.points / c.max) * 100) : 0; }),
+          { max: 100, suffix: "%" }
+        );
+      }
+
       $("#results").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 

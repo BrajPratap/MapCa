@@ -64,6 +64,28 @@
         </div>
       </div>
 
+      <div class="card" id="chartsCard">
+        <div class="card-title"><h3>Visual insights</h3><span class="badge badge-primary">Charts</span></div>
+        <div class="chart-grid">
+          <div>
+            <p class="chart-caption">Score by category (%)</p>
+            <div class="chart-box"><canvas id="chartCategories"></canvas></div>
+          </div>
+          <div>
+            <p class="chart-caption">Skills by evidence level</p>
+            <div class="chart-box"><canvas id="chartEvidence"></canvas></div>
+          </div>
+          <div>
+            <p class="chart-caption">Career match scores (%)</p>
+            <div class="chart-box tall"><canvas id="chartCareers"></canvas></div>
+          </div>
+          <div>
+            <p class="chart-caption">Top career — factor alignment</p>
+            <div class="chart-box tall"><canvas id="chartFactors"></canvas></div>
+          </div>
+        </div>
+      </div>
+
       <div class="grid-2">
         <div class="card">
           <div class="card-title"><h3>Score breakdown</h3><span class="badge badge-primary">7 categories</span></div>
@@ -130,6 +152,8 @@
 
   <script src="/js/api.js"></script>
   <script src="/js/common.js"></script>
+  <script src="/vendor/chart.umd.js"></script>
+  <script src="/js/charts.js"></script>
   <script src="/js/analysis.js"></script>
 </body>
 </html>

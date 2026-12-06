@@ -211,6 +211,61 @@
           escapeHtml(t[1]) + "</div></div>";
       })
       .join("");
+
+    renderCharts(analysis);
+  }
+
+  function renderCharts(analysis) {
+    const charts = window.MapCaCharts;
+    if (!charts || !charts.ready) {
+      const card = el("chartsCard");
+      if (card) card.classList.add("hidden");
+      return;
+    }
+
+    const cats = (analysis.score && analysis.score.categories) || [];
+    charts.bars(
+      el("chartCategories"),
+      cats.map(function (c) { return c.label; }),
+      cats.map(function (c) { return c.max ? Math.round((c.points / c.max) * 100) : 0; }),
+      { max: 100, suffix: "%" }
+    );
+
+    const levels = { Strong: 0, Intermediate: 0, Developing: 0, Foundational: 0 };
+    (analysis.skills || []).forEach(function (s) {
+      if (levels[s.evidence_level] != null) levels[s.evidence_level] += 1;
+    });
+    const levelLabels = Object.keys(levels).filter(function (k) { return levels[k] > 0; });
+    if (levelLabels.length) {
+      charts.donut(
+        el("chartEvidence"),
+        levelLabels,
+        levelLabels.map(function (k) { return levels[k]; }),
+        charts.evidenceColors
+      );
+    }
+
+    const matches = (analysis.career_matches || []).slice(0, 6);
+    if (matches.length) {
+      charts.bars(
+        el("chartCareers"),
+        matches.map(function (m) { return m.career; }),
+        matches.map(function (m) { return m.match_score; }),
+        { max: 100, suffix: "%" }
+      );
+    }
+
+    const top = (analysis.career_matches || [])[0];
+    if (top) {
+      const keys = Object.keys(FACTOR_LABELS);
+      charts.radar(
+        el("chartFactors"),
+        keys.map(function (k) { return FACTOR_LABELS[k]; }),
+        keys.map(function (k) {
+          return top.factors && top.factors[k] != null ? top.factors[k] : 0;
+        })
+      );
+    }
   }
 
   function renderJobFit(fit) {

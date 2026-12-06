@@ -80,6 +80,19 @@
       </div>
 
       <div class="card pad-lg">
+        <div class="chart-grid">
+          <div>
+            <p class="chart-caption">Overall score</p>
+            <div class="chart-box"><canvas id="chartGauge"></canvas></div>
+          </div>
+          <div>
+            <p class="chart-caption">Category breakdown (%)</p>
+            <div class="chart-box"><canvas id="chartCategories"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card pad-lg">
         <div class="row-between" style="margin-bottom: 14px">
           <h3 style="margin: 0">How the score breaks down</h3>
           <span class="muted small">Transparent 100-point framework</span>
@@ -112,6 +125,8 @@
 
   <script src="/js/api.js"></script>
   <script src="/js/common.js"></script>
+  <script src="/vendor/chart.umd.js"></script>
+  <script src="/js/charts.js"></script>
   <script src="/js/score.js"></script>
 </body>
 </html>

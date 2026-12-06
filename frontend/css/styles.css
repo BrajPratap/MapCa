@@ -240,6 +240,15 @@ input:focus, textarea:focus, select:focus { outline: 2px solid rgba(56, 189, 248
 .match-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; background: var(--surface-2); }
 .match-card.top { border-color: rgba(56, 189, 248, 0.45); box-shadow: var(--shadow); }
 
+/* ---------------------------------------------------------------- charts -- */
+.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.chart-box { position: relative; height: 260px; }
+.chart-box.tall { height: 320px; }
+.chart-caption {
+  font-size: 0.78rem; color: var(--text-muted); margin: 0 0 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+
 .phase { position: relative; padding-left: 30px; }
 .phase::before { content: ""; position: absolute; left: 9px; top: 6px; bottom: -10px; width: 2px; background: var(--border); }
 .phase:last-child::before { display: none; }
@@ -275,6 +284,7 @@ img, svg, video, canvas { max-width: 100%; height: auto; }
 @media (max-width: 900px) {
   .hero .grid { grid-template-columns: 1fr; gap: 32px; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .chart-grid { grid-template-columns: 1fr; }
   .site-header .inner { height: auto; padding: 10px 0; flex-wrap: wrap; }
   .nav {
     width: 100%; margin-left: 0; gap: 2px;
