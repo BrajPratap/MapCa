@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# SQLite database
+data/*.db
+data/*.sqlite3
+
+# Uploaded resume files (user data)
+data/uploads/
+
+# Environment / secrets
+.env
+.env.local
+*.local
+
+# Node leftovers
+node_modules
+dist
+.output
+.nitro
+.tanstack
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

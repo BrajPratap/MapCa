@@ -1,0 +1,13 @@
+# ---------------------------------------------------------------------------
+# MapCa AI - heavyweight NLP extras (optional, best-effort install)
+#
+# These unlock the strongest analysis quality. The API degrades gracefully
+# when they are missing, so install them only if you want maximum accuracy:
+#
+#     pip install -r requirements-nlp.txt
+#     python -m spacy download en_core_web_sm
+#
+# NOTE: sentence-transformers pulls in PyTorch, which is a large download.
+# ---------------------------------------------------------------------------
+spacy>=3.7
+sentence-transformers>=3.0

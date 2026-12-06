@@ -1,0 +1,20 @@
+# ---------------------------------------------------------------------------
+# MapCa AI - core requirements (always install these)
+# ---------------------------------------------------------------------------
+fastapi>=0.115
+uvicorn[standard]>=0.30
+# SQLAlchemy 2.1+ hard-requires its compiled C extensions, which some Windows
+# Application Control policies block (DLL load failures). 2.0.x falls back to
+# pure Python, so keep the upper bound below 2.1.
+sqlalchemy>=2.0,<2.1
+pydantic>=2.7
+python-multipart>=0.0.9
+
+# File parsing (PDF / DOCX uploads)
+pypdf>=4.2
+python-docx>=1.1
+
+# --- NLP stack (lightweight, pure-python or prebuilt wheels) ---------------
+nltk>=3.9
+scikit-learn>=1.5
+numpy>=1.26

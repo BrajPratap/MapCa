@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MapCa AI — Map Your Career With AI</title>
+  <meta name="description" content="Understand your skills, discover career opportunities and see how well your profile matches your dream job with AI-powered career intelligence." />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container inner">
+      <a class="brand" href="/">
+        <img class="mark" src="/assets/logo-icon.png" alt="" />
+        <span id="brandName">MapCa AI</span>
+      </a>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/upload.html">Analyze</a>
+        <a href="/score.html">Score Calculator</a>
+        <a href="/analysis.html">Resume Report</a>
+        <a href="/roadmap.html">Roadmap</a>
+        <a href="/future-skills.html">Future Skills</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container grid">
+        <div>
+          <span class="eyebrow">AI Career Intelligence</span>
+          <h1>Your Resume. Your Career. One Intelligent Map.</h1>
+          <p class="lede">
+            Understand your skills, discover career opportunities and see how well your profile
+            matches your dream job with AI-powered career intelligence.
+          </p>
+          <div class="row" style="margin-top: 26px">
+            <a class="btn btn-primary btn-lg" href="/upload.html">Analyze My Resume</a>
+            <a class="btn btn-secondary btn-lg" href="#how">Explore How It Works</a>
+          </div>
+          <p class="small muted" style="margin-top: 16px" id="nlpStatus">Checking the NLP pipeline…</p>
+        </div>
+        <div class="card pad-lg" id="sampleCard">
+          <div class="row-between" style="margin-bottom: 12px">
+            <strong>Sample analysis preview</strong>
+            <span class="badge badge-primary">Demo</span>
+          </div>
+          <img src="/assets/logo-primary.png" alt="" style="width: 100%; max-width: 260px; display: block; margin: 0 auto 16px" />
+          <div class="score-hero">
+            <div class="score-ring" style="--pct: 81">
+              <div class="num">81<small>/100</small></div>
+            </div>
+            <div>
+              <div class="muted small" style="text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700">Resume evidence score</div>
+              <div class="badge badge-success" style="margin-top: 6px">Strong</div>
+            </div>
+          </div>
+          <ul class="clean-list" style="margin-top: 14px">
+            <li>Skills evidence — 17/20</li>
+            <li>Projects — 15/20</li>
+            <li>Experience — 12/15</li>
+            <li>Career alignment — 13/15</li>
+          </ul>
+          <button class="btn btn-secondary btn-block" id="demoBtn" type="button" style="margin-top: 12px">Try the demo resume</button>
+          <p class="small muted center" style="margin: 10px 0 0">Sample values are fictional, for illustration only.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding: 26px 20px 10px">
+      <h2>What you get</h2>
+      <div class="grid-4" style="margin-top: 18px">
+        <div class="card">
+          <div class="tool-icon">📄</div>
+          <h3>Resume Intelligence</h3>
+          <p class="muted small">Reads your resume with real NLP and extracts skills with evidence levels — explicit, mentioned or inferred.</p>
+        </div>
+        <div class="card">
+          <div class="tool-icon">🎯</div>
+          <h3>Career Matching</h3>
+          <p class="muted small">TF-IDF similarity plus skill-coverage factors rank the careers your profile already points toward.</p>
+        </div>
+        <div class="card">
+          <div class="tool-icon">🧩</div>
+          <h3>Skill Gap Analysis</h3>
+          <p class="muted small">See exactly which required skills are strong, partially shown, or missing — and why each one matters.</p>
+        </div>
+        <div class="card">
+          <div class="tool-icon">✨</div>
+          <h3>AI-Powered Recommendations</h3>
+          <p class="muted small">Actionable improvements, a phased roadmap and future-skill insight tailored to your target role.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="how" style="padding: 34px 20px 0">
+      <div class="card pad-lg">
+        <h2>How it works</h2>
+        <ol class="steps" style="margin-top: 18px">
+          <li><strong>Upload your resume.</strong> PDF, DOCX, TXT and Markdown are parsed server-side into clean text.</li>
+          <li><strong>Select your target company and role.</strong> Add a company and job title to compare against real requirements — or paste a job description.</li>
+          <li><strong>Discover your career compatibility report.</strong> Get a transparent score, matched and missing skills, ranked career paths and next steps.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="container" style="padding: 34px 20px 0">
+      <div class="row-between">
+        <h2 style="margin: 0">Career paths in the dataset</h2>
+        <span class="badge" id="careerCount">…</span>
+      </div>
+      <div class="grid-3" id="careerGrid" style="margin-top: 18px"></div>
+    </section>
+
+    <section class="container" style="padding: 40px 20px 0; text-align: center">
+      <h2>Ready when you are</h2>
+      <p class="lede" style="margin: 0 auto 22px">Your resume never leaves your machine — everything runs through your own local backend.</p>
+      <a class="btn btn-primary btn-lg" href="/upload.html">Analyze My Resume</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container inner">
+      <span>MapCa AI — evidence-based career guidance. Not a hiring prediction.</span>
+      <span class="row" style="gap: 16px">
+        <a href="/tools.html">Tools</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms &amp; Conditions</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Analyze your resume — MapCa AI</title>
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container inner">
+      <a class="brand" href="/"><img class="mark" src="/assets/logo-icon.png" alt="" /><span id="brandName">MapCa AI</span></a>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/upload.html">Analyze</a>
+        <a href="/analysis.html">Resume Report</a>
+        <a href="/roadmap.html">Roadmap</a>
+        <a href="/future-skills.html">Future Skills</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 40px 20px 0; max-width: 880px">
+    <h1>Analyze your resume</h1>
+    <p class="lede">Upload a file or paste the text. Nothing is sent to a third party — the NLP pipeline runs on your own backend.</p>
+
+    <div id="errorBox" class="alert alert-danger hidden" style="margin-bottom: 18px"></div>
+
+    <div class="card pad-lg">
+      <div class="row-between" style="margin-bottom: 16px">
+        <h3 style="margin: 0">1. Your resume</h3>
+        <button class="btn btn-secondary" id="demoBtn" type="button">Use demo resume</button>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <div class="big">Drop your resume here</div>
+        <div class="muted small">PDF, DOCX, TXT or MD — up to 8 MB</div>
+        <input type="file" id="fileInput" accept=".pdf,.docx,.doc,.txt,.md,.rtf" class="sr-only" />
+        <div style="margin-top: 12px"><span class="btn btn-primary" id="browseBtn" type="button">Choose file</span></div>
+      </div>
+
+      <p class="center muted small" style="margin: 16px 0">or paste your resume text</p>
+
+      <div class="field">
+        <label for="resumeText">Resume text</label>
+        <textarea id="resumeText" rows="12" placeholder="Paste the full text of your resume here…"></textarea>
+        <div class="row-between small muted" style="margin-top: 6px">
+          <span id="charCount">0 characters</span>
+          <span id="fileNameLabel"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <h3 style="margin: 0">2. Optional: target a specific job</h3>
+        <span class="badge">Adds a job-fit report</span>
+      </div>
+      <p class="muted small" style="margin-top: 10px">
+        Fill in a company and role to get a side-by-side fit report against that posting.
+      </p>
+      <div class="grid-2">
+        <div class="field">
+          <label for="companyName">Company name</label>
+          <input type="text" id="companyName" placeholder="e.g. Acme Analytics" />
+        </div>
+        <div class="field">
+          <label for="targetRole">Target role</label>
+          <input type="text" id="targetRole" placeholder="e.g. Data Analyst" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="companyWebsite">Company website</label>
+        <input type="url" id="companyWebsite" placeholder="https://acme.com — we'll fetch company details and open positions" />
+      </div>
+      <div class="field">
+        <label for="jobDescription">Job description (paste the posting text)</label>
+        <textarea id="jobDescription" rows="6" placeholder="Paste the responsibilities and requirements here…"></textarea>
+      </div>
+      <div class="field">
+        <label for="jobPostingUrl">Job posting link (https only)</label>
+        <input type="url" id="jobPostingUrl" placeholder="https://example.com/jobs/123" />
+      </div>
+      <label class="row" style="gap: 8px; font-weight: 500">
+        <input type="checkbox" id="useGoogleSearch" style="width: auto" />
+        <span class="small">Request public web research (not available in this offline build — noted in the report)</span>
+      </label>
+    </div>
+
+    <div class="row" style="margin: 22px 0 0">
+      <button class="btn btn-primary btn-lg" id="analyzeBtn" type="button">Analyze resume</button>
+      <span class="muted small" id="progressLabel"></span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container inner">
+      <span>MapCa AI — evidence-based career guidance. Not a hiring prediction.</span>
+      <span class="row" style="gap: 16px">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms &amp; Conditions</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/upload.js"></script>
+</body>
+</html>
