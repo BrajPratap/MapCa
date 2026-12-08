@@ -174,6 +174,7 @@ class AnalysisResult(BaseModel):
     score: ResumeScore
     strengths: list[str]
     improvements: list[Improvement]
+    recommended_actions: list[str] = []
     career_matches: list[CareerMatch]
     skill_gaps: list[SkillGap]
     target_job_fit: TargetJobFit | None = None

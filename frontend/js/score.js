@@ -69,8 +69,8 @@
     function render(result) {
       const score = result.score || { overall: 0, label: "", categories: [] };
       const ring = $("#scoreRing");
-      ring.style.setProperty("--pct", score.overall);
-      $("#scoreNum").textContent = score.overall;
+      const numEl = $("#scoreNum").closest(".num") || $("#scoreNum");
+      animateScore(ring, numEl, score.overall);
       $("#scoreLabel").textContent = score.label || "—";
 
       const tone = scoreTone(score.overall);

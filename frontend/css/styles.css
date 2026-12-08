@@ -175,11 +175,15 @@ a:hover { text-decoration: underline; }
   background: conic-gradient(var(--accent) calc(var(--pct) * 1%), var(--surface-2) 0);
   display: grid; place-items: center; position: relative;
   box-shadow: 0 0 30px rgba(34, 211, 238, 0.18);
+  transition: background 0.05s linear;
 }
 .score-ring::after {
   content: ""; position: absolute; inset: 9px; background: var(--surface); border-radius: 50%;
 }
-.score-ring .num { position: relative; font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
+.score-ring .num {
+  position: relative; z-index: 1; font-family: var(--font-display);
+  font-size: 2rem; font-weight: 700; color: var(--text);
+}
 .score-ring .num small { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
 
 /* ------------------------------------------------------------- category -- */

@@ -29,13 +29,13 @@
 
     /* ---- score ---- */
     const score = analysis.score || { overall: 0, label: "", categories: [] };
-    el("scoreRing").style.setProperty("--pct", score.overall);
-    el("scoreNum").innerHTML = score.overall + "<small>/100</small>";
     el("scoreLabel").textContent = score.label || "—";
     const tone = scoreTone(score.overall);
     el("scoreLabel").className = "badge badge-" + tone;
     el("scoreSummary").textContent =
       "A transparent 100-point total across seven weighted evidence categories.";
+
+    animateScore(el("scoreRing"), el("scoreNum"), score.overall);
 
     el("statSkills").textContent = (analysis.skills || []).length;
     const top = (analysis.career_matches || [])[0];
@@ -117,6 +117,11 @@
         return "<li><strong>" + escapeHtml(i.title) + "</strong><div class=\"small muted\">" +
           escapeHtml(i.detail) + "</div></li>";
       })
+      .join("") || "<li>—</li>";
+
+    /* ---- recommended actions ---- */
+    el("recommendedActionsList").innerHTML = (analysis.recommended_actions || [])
+      .map(function (a) { return "<li>" + escapeHtml(a) + "</li>"; })
       .join("") || "<li>—</li>";
 
     /* ---- career matches ---- */

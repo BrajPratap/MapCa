@@ -75,6 +75,27 @@
     return "danger";
   };
 
+  /* Animate a circular score ring + its number from 0 -> target (easeOutCubic). */
+  window.animateScore = function (ring, numEl, target) {
+    if (!ring || !numEl) return;
+    const targetScore = Math.max(0, Math.min(100, target || 0));
+    const duration = 1300;
+    const start = performance.now();
+    ring.style.setProperty("--pct", 0);
+    numEl.innerHTML = "0<small>/100</small>";
+
+    function frame(now) {
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const value = Math.round(eased * targetScore);
+      ring.style.setProperty("--pct", value);
+      numEl.innerHTML = value + "<small>/100</small>";
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  };
+
   window.fmtDate = function (iso) {
     try {
       return new Date(iso).toLocaleString(undefined, {

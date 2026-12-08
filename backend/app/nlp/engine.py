@@ -60,6 +60,71 @@ def _explanations(profile: DerivedProfile, skills: list[ExtractedSkill]) -> dict
     }
 
 
+def _recommended_actions(
+    profile: DerivedProfile,
+    skills: list[ExtractedSkill],
+    gaps: list[dict],
+    score: dict,
+) -> list[str]:
+    """Concrete, evidence-based next steps derived from the actual resume.
+
+    Only recommends things the resume is missing or weak on — never invents
+    fake achievements or experience.
+    """
+    actions: list[str] = []
+    cats = {c["key"]: c for c in score.get("categories", [])}
+
+    # --- Skills evidence: suggest adding outcomes to listed skills ---
+    foundational = [s.name for s in skills if s.evidence_level == "Foundational"]
+    if foundational:
+        sample = ", ".join(foundational[:3])
+        actions.append(
+            f"Add project, role or coursework outcomes for {sample} — right now they are listed without evidence."
+        )
+
+    # --- Projects: if missing or weak, suggest one focused project ---
+    proj_cat = cats.get("projects")
+    if not profile.projects:
+        actions.append(
+            "Build one finished, documented project (even small) and describe the problem, your approach and the result."
+        )
+    elif proj_cat and proj_cat["points"] < proj_cat["max"] * 0.6:
+        actions.append(
+            "Strengthen project descriptions: include the tech stack, your role, measurable outcomes and links if available."
+        )
+
+    # --- Experience: freshers get project/leadership suggestions, not penalty ---
+    if not profile.experience:
+        actions.append(
+            "No formal experience yet — add internships, freelance work, hackathons or leadership roles to show impact."
+        )
+
+    # --- Education ---
+    if not profile.education:
+        actions.append("Add your degree, relevant coursework and any training or certifications.")
+
+    # --- Achievements ---
+    if not profile.achievements:
+        actions.append("List awards, competitions, publications or extracurricular achievements to differentiate yourself.")
+
+    # --- ATS / Structure ---
+    struct_cat = cats.get("structure")
+    if profile.section_count < 5:
+        actions.append(
+            "Use clear ATS-friendly section headings (Summary, Experience, Projects, Skills, Education) for better readability."
+        )
+
+    # --- Career alignment: act on top skill gaps ---
+    for gap in gaps[:3]:
+        actions.append(gap["recommended_action"])
+
+    # Fallback so there is always at least one action
+    if not actions:
+        actions.append("Your resume is well-evidenced — keep content current and tailor keywords to each target role.")
+
+    return actions[:6]
+
+
 def _strengths(profile: DerivedProfile, skills: list[ExtractedSkill]) -> list[str]:
     out: list[str] = []
     strong = [s.name for s in skills if s.evidence_level == "Strong"][:4]
@@ -139,6 +204,7 @@ def analyze_resume(
         "score": score,
         "strengths": _strengths(profile, skills),
         "improvements": _improvements(profile, skills, gaps),
+        "recommended_actions": _recommended_actions(profile, skills, gaps, score),
         "career_matches": career_matches,
         "skill_gaps": gaps,
         "target_job_fit": None,

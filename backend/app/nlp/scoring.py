@@ -70,13 +70,18 @@ def match_label(score: int) -> str:
 
 
 def score_label(overall: int) -> str:
+    """Resume quality label — an indicator only, never a hiring guarantee."""
+    if overall >= 90:
+        return "Excellent"
     if overall >= 80:
-        return "Strong"
+        return "Very Good"
+    if overall >= 70:
+        return "Good"
     if overall >= 60:
-        return "Good Foundation"
+        return "Average"
     if overall >= 40:
         return "Needs Improvement"
-    return "Needs Significant Improvement"
+    return "Poor"
 
 
 def score_tone(overall: int) -> str:
